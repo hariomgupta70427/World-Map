@@ -1,37 +1,49 @@
 {
-  "name": "world-map",
-  "version": "1.0.0",
-  "description": "Interactive world map with country information",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "engines": {
-    "node": ">=14.0.0"
-  },
+  "name": "world-explorer",
+  "version": "2.0.0",
+  "description": "A living planet that unrolls into an atlas, with live open data for every country and state.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hariomgupta70427/World-Map.git"
   },
-  "keywords": [
-    "world-map",
-    "interactive",
-    "countries",
-    "geography"
-  ],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/hariomgupta70427/World-Map/issues"
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data": "node scripts/build-data.mjs",
+    "textures": "node scripts/build-textures.mjs",
+    "verify:data": "node scripts/verify-data.mjs"
   },
-  "homepage": "https://github.com/hariomgupta70427/World-Map#readme",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^17.0.1",
-    "express": "^5.1.0",
-    "node-fetch": "^3.3.2"
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

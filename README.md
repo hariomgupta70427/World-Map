@@ -1,67 +1,67 @@
 
-# **World Explorer Interactive Map**
+# **World Explorer — a living atlas**
 
-This project is an interactive world map built using **HTML, CSS, and JavaScript** with a Node.js backend. It allows users to explore countries by hovering over different regions and clicking to view detailed information about each country.
+> **Status:** complete small project. **Live link:** no public URL recorded in this repo; treat as not deployed yet.
 
-## 🛠️ Features
+A photoreal Earth, lit by the real position of the sun, that unrolls into a flat map. Point at a country or state to name it, tap it to read what the open internet knows about it. No accounts, no API keys, no server.
 
-- **Interactive Map:** Hover over different countries to see highlighting and country names.
-- **Country Details:** Click on any country to view detailed information including:
-  - Capital city
-  - Local time (based on country's timezone)
-  - Population
-  - Region and subregion
-  - Languages
-  - Currencies
-  - Area
-  - Flag
-- **Responsive Design:** Works on various screen sizes with smooth transitions.
-- **Real-time Data:** Fetches up-to-date country information from REST Countries API.
+| | |
+|---|---|
+| ![The globe](Images/globe.jpg) | ![India with its states](Images/india.jpg) |
+| ![Income per person as terrain](Images/data-view.jpg) | ![City lights at night](Images/night.jpg) |
 
-## 🚀 Technologies Used
+## What it does
 
-- **Frontend:**
-  - HTML5 for structure
-  - CSS3 for styling and animations
-  - JavaScript for dynamic interactions
-  - SVG for the interactive map
+- **One planet, two shapes.** Globe and flat map are one continuous surface; press `M` to unroll it.
+- **Real day and night.** The terminator and city lights follow the current time; the sun control scrubs through 24 hours.
+- **Countries, states, districts.** 248 countries and territories, state or province maps for 211 of them, and India's 28 states and 8 union territories (with current districts fetched live), using India's official boundary.
+- **Live dossiers.** Summary and full article sections, local time, weather and air quality, currency rate, holidays, World Bank trends with world ranks, World Heritage sites, photographs, current leaders, emblem, anthem, local radio, recent earthquakes and books.
+- **Data terrain.** Repaint and raise every country by a World Bank measure and play through the years.
+- **Compare.** Up to three countries with outlines at true relative size.
+- **Layers.** Earthquakes, storms and fires, the space station, clouds, political colours.
+- **Find it.** A quick geography game.
+- Search (`/` or `Ctrl K`), shareable links, keyboard control, phone layout, works offline on a return visit.
 
-- **Backend:**
-  - Node.js with Express for the server
-  - REST Countries API for country data
+## Run it
 
-## 📂 Project Structure
+Needs Node 22 or newer.
 
-- `index.html` — Main structure and map interface
-- `styles.css` — Custom styles for the map and UI
-- `script.js` — Frontend logic for interactions and data display
-- `server.js` — Backend API proxy and data processing
-- `assets/` — Contains the SVG world map and other assets
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # unit tests
+npm run build      # typecheck and build into dist/
+npm run preview    # serve the build
+npm run data       # rebuild public/data from the open sources
+npm run textures   # re-encode the Earth images (needs ffmpeg)
+```
 
-## 📈 How to Use
+## Deploy
 
-### Local Development
+It is a static site: no server, no environment variables, no keys. Commit everything Git shows (including `public/`), push, then import the repository in Vercel; `vercel.json` already sets the build command and output folder. Any other static host works too: run `npm run build` and upload `dist/`. The app expects to be served from the root of its domain.
 
-1. Clone the repository:  
-   ```bash
-   git clone https://github.com/hariomgupta70427/World-Map.git
-   ```
+## Staying smooth
 
-2. Open `index.html` in your browser to view and interact with the map.
-## 🏆 Future Improvements
+- The globe redraws only when something changes, and lowers its resolution on its own when a device cannot keep up.
+- Phones and low-memory devices get smaller Earth images and lighter geometry.
+- Detail (coastlines, raised terrain, political colours) is loaded or switched on only when it can be seen.
 
-- Adding search functionality to quickly find countries
-- Implementing zoom and pan capabilities
-- Adding historical data and statistics
-- Creating comparison features between countries
+## How it is put together
 
-## 💡 Contribution
+| Path | Contents |
+|---|---|
+| `src/globe/` | Three.js engine: the unroll projection, shaders, picking, labels and markers |
+| `src/live/` | Keyless clients for the open APIs, with caching and timeouts |
+| `src/ui/` | Panels, search, data view, comparison, controls |
+| `src/lib/types.ts` | The contract between the data pipeline, the live layer and the UI |
+| `scripts/` | Builds `public/data` from the raw open datasets |
 
-Feel free to fork this project, open issues, or submit pull requests to make it better!
+## Data and imagery
 
-## 📄 License
+Bundled: [Natural Earth](https://www.naturalearthdata.com/) (public domain, India point of view), [India state boundaries](https://github.com/datameet/maps/tree/master/States) by the [DataMeet India community](http://datameet.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified and matched to the world border), country facts from [mledoze/countries](https://github.com/mledoze/countries) (ODbL), Earth textures from the [three-globe](https://github.com/vasturiano/three-globe) examples (NASA imagery; the licence of each file has not been checked).
 
-This project is open-source and available under the [MIT](https://choosealicense.com/licenses/mit/) License.
+Fetched live in the browser: Wikipedia and Wikimedia Commons, Wikidata, World Bank, Open-Meteo, currency-api, Nager.Date, USGS, Radio Browser, NASA EONET, wheretheiss.at, Open Library, flagcdn. Each panel links its source. Figures can lag or be wrong at the source.
 
+## License
 
-
+Code: [MIT](https://choosealicense.com/licenses/mit/). Data and imagery keep the licences of their sources.
